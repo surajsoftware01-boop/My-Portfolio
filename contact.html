@@ -17,6 +17,7 @@
     <div class="nav-right">
       <button id="theme-toggle" aria-label="Toggle theme">☀️</button>
       <button id="menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
       <div class="links" id="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -25,7 +26,6 @@
         <a href="resume.html">Resume</a>
         <a href="contact.html" class="active">Contact</a>
       </div>
-    </div>
   </nav>
 </header>
 
@@ -41,7 +41,7 @@
       <dl class="contact-info">
         <div>
           <dt>Email</dt>
-          <dd><a href="mailto:suryavsk390@gmail.com">suryavsk390@gmail.com</a></dd>
+          <dd><a href="mailto:surajsoftware01@gmail.com">surajsoftware01@gmail.com</a></dd>
         </div>
         <div>
           <dt>Phone</dt>
@@ -74,8 +74,11 @@
       </dl>
 
       <!-- Form panel -->
-      <form class="form-panel" name="contact" method="POST" data-netlify="true">
-        <input type="hidden" name="form-name" value="contact">
+      <form class="form-panel" action="https://formsubmit.co/surajsoftware01@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from portfolio contact form">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <input name="name" placeholder="Your name" aria-label="Your name" required>
         <input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
         <input name="phone" type="tel" placeholder="Your phone (optional)" aria-label="Your phone">

@@ -37,17 +37,33 @@ const menuBtn = document.getElementById('menu');
 const links = document.querySelector('.links');
 
 if (menuBtn && links) {
-  menuBtn.addEventListener('click', () => {
+  const closeMenu = () => {
+    links.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = 'Menu';
+  };
+
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     const open = links.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.textContent = open ? 'Close' : 'Menu';
   });
+
   links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      links.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = 'Menu';
-    });
+    a.addEventListener('click', closeMenu);
+  });
+
+  // Close when tapping outside
+  document.addEventListener('click', (e) => {
+    if (!links.classList.contains('open')) return;
+    if (links.contains(e.target) || menuBtn.contains(e.target)) return;
+    closeMenu();
+  });
+
+  // Close on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 720) closeMenu();
   });
 }
 
@@ -79,24 +95,32 @@ if (box) {
   box.addEventListener('click', () => box.close());
 }
 
-// Contact form
+// Contact form → FormSubmit → surajsoftware01@gmail.com
 const form = document.querySelector('form');
 if (form) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const status = document.getElementById('status');
+    const btn = form.querySelector('button[type="submit"]');
     status.textContent = 'Sending…';
+    status.style.color = '';
+    if (btn) btn.disabled = true;
     try {
-      const r = await fetch('/', {
+      const data = new FormData(form);
+      const r = await fetch(form.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form))
+        body: data,
+        headers: { 'Accept': 'application/json' }
       });
-      if (!r.ok) throw new Error();
+      if (!r.ok) throw new Error('send failed');
       form.reset();
-      status.textContent = 'Thank you. Your message has been sent.';
+      status.textContent = 'Thank you! Your message has been sent.';
+      status.style.color = '#22c55e';
     } catch {
-      status.textContent = 'Could not send. Please email me directly.';
+      status.textContent = 'Could not send. Please email surajsoftware01@gmail.com directly.';
+      status.style.color = '#ef4444';
+    } finally {
+      if (btn) btn.disabled = false;
     }
   });
 }
